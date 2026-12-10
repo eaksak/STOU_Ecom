@@ -1,0 +1,14 @@
+# Ignore raw textbook scans and large PDFs by default
+*.pdf
+!Ecom_7_Units_Content_Summary.pdf
+!Ecom_Exam_350_Questions.pdf
+!content_summaries/pdf/*.pdf
+
+# Build scripts & temp files
+_scripts/
+temp_check.js
+*_temp.html
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
