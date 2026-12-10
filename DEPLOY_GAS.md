@@ -39,3 +39,13 @@
      - **Who has access**: `Anyone` (ทุกคน)
    - คลิก **Deploy**
    - คัดลอก **Web app URL** ไปเปิดใช้งานบนเว็บเบราว์เซอร์หรือแชร์ให้นักศึกษาใช้งานได้ทันที
+
+---
+
+## หมายเหตุเรื่องลิงก์ดาวน์โหลดเอกสาร PDF บน Google Apps Script
+
+- Google Apps Script (`HtmlService`) ไม่ได้โฮสต์ไฟล์ `.pdf` แบบ Relative Path ในตัวโปรเจกต์โดยตรง
+- ใน `index.html` ได้เพิ่มระบบตรวจสอบสภาพแวดล้อมอัตโนมัติ (`isGasEnvironment()` / `resolvePdfUrl()`):
+  - เมื่อเปิดใช้งานแบบ Local หรือผ่าน **GitHub Pages** ระบบจะใช้ Relative Path ตามปกติ
+  - เมื่อรันผ่าน **Google Apps Script** (`script.google.com` / `googleusercontent.com`) ระบบจะเปลี่ยนลิงก์ดาวน์โหลด PDF ทั้ง 9 ไฟล์ไปชี้ที่ URL สาธารณะ `https://eaksak.github.io/STOU_Ecom/` โดยอัตโนมัติ
+- หากคุณโฮสต์ไฟล์ PDF ไว้ที่โดเมนหรือ Repository อื่น สามารถแก้ไขค่า `GAS_PDF_BASE_URL` ใน `index.html` ให้ตรงกับ URL ปลายทางได้ทันที
